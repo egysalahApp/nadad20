@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تدريبات ألفاظ العقود | العربية السهلة</title>
+    
+    <!-- استدعاء خط نوتو نسخ عربي -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- مكتبة Tailwind CSS للتنسيق السريع -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <style>
+        body {
+            font-family: 'Noto Naskh Arabic', serif;
+            background-color: #ffffff; /* خلفية بيضاء نقية */
+            color: #111827; /* لون نص واضح وداكن */
+            font-size: 18px; /* حجم خط أساسي كبير */
+        }
+        
+        .btn-option {
+            transition: all 0.2s ease-in-out;
+        }
+        
+        /* تحسين مظهر التمرير */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1; 
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8; 
+        }
+    </style>
+</head>
+<body class="min-h-screen antialiased">
+
+    <!-- حاوية التطبيق -->
+    <div id="app-root"></div>
+
+    <script>
+        // --- بيانات التدريبات والأنشطة (تمت زيادة الأسئلة وضبط التنوين) ---
+        const activitiesData = [
+            {
+                id: 'section-1',
+                title: 'التدريب الأول: اختيار الصيغة الإعرابية (ون / ين)',
+                description: 'اختر اللفظ الصحيح للعدد بين القوسين بناءً على موقعه الإعرابي في الجملة.',
+                questions: [
+                    {
+                        id: 'q1',
+                        text: 'شارك في مسابقة التحدث بالفصحى (20) طالبًا.',
+                        options: ['عشرون', 'عشرين'],
+                        correctAnswer: 'عشرون',
+                        explanation: 'لأنها (فاعل) مرفوع وعلامة رفعه الواو لأنه ملحق بجمع المذكر السالم.'
+                    },
+                    {
+                        id: 'q2',
+                        text: 'قرأتُ (50) صفحةً من قصة الأيام.',
+                        options: ['خمسون', 'خمسين'],
+                        correctAnswer: 'خمسين',
+                        explanation: 'لأنها (مفعول به) منصوب وعلامة نصبه الياء.'
+                    },
+                    {
+                        id: 'q3',
+                        text: 'مررتُ بـ (40) عاملًا في المصنع.',
+                        options: ['أربعون', 'أربعين'],
+                        correctAnswer: 'أربعين',
+                        explanation: 'لأنها (اسم مجرور) بالباء وعلامة جره الياء.'
+                    },
+                    {
+                        id: 'q4',
+                        text: 'إنّ في القاعةِ (70) ضيفًا.',
+                        options: ['سبعون', 'سبعين'],
+                        correctAnswer: 'سبعين',
+                        explanation: 'لأنها (اسم إنّ) مؤخر منصوب وعلامة نصبه الياء.'
+                    },
+                    {
+                        id: 'q5',
+                        text: 'كرّمت المدرسة (60) متفوّقًا.',
+                        options: ['ستّون', 'ستّين'],
+                        correctAnswer: 'ستّين',
+                        explanation: 'لأنها (مفعول به) منصوب وعلامة نصبه الياء.'
+                    },
+                    {
+                        id: 'q6',
+                        text: 'في المزرعة (80) نخلةً.',
+                        options: ['ثمانون', 'ثمانين'],
+                        correctAnswer: 'ثمانون',
+                        explanation: 'لأنها (مبتدأ مؤخر) مرفوع وعلامة رفعه الواو.'
+                    },
+                    {
+                        id: 'q7',
+                        text: 'سلّمتُ على (90) زائرًا.',
+                        options: ['تسعون', 'تسعين'],
+                        correctAnswer: 'تسعين',
+                        explanation: 'لأنها (اسم مجرور) بعلى وعلامة جره الياء.'
+                    }
+                ]
+            },
+            {
+                id: 'section-2',
+                title: 'التدريب الثاني: ضبط المعدود (التمييز)',
+                description: 'اختر المعدود الصحيح والمضبوط ضبطًا صحيحًا لألفاظ العقود.',
+                questions: [
+                    {
+                        id: 'q8',
+                        text: 'في حديقة المدرسة ستون ____________.',
+                        options: ['شجرةٌ', 'شجرةً', 'أشجارٍ'],
+                        correctAnswer: 'شجرةً',
+                        explanation: 'معدود ألفاظ العقود يجب أن يكون (مفردًا منصوبًا) ويعرب تمييزًا.'
+                    },
+                    {
+                        id: 'q9',
+                        text: 'حفظ أخي ثلاثين ____________ من القرآن الكريم.',
+                        options: ['سورةً', 'سورًا', 'سورةٍ'],
+                        correctAnswer: 'سورةً',
+                        explanation: 'التمييز يجب أن يكون مفردًا منصوبًا.'
+                    },
+                    {
+                        id: 'q10',
+                        text: 'كرّم المدير تسعين ____________ متفوقًا.',
+                        options: ['طالبٌ', 'طلابًا', 'طالبًا'],
+                        correctAnswer: 'طالبًا',
+                        explanation: '(طالبًا) مفرد منصوب، أما (طلابًا) فهي جمع ولا تصلح هنا.'
+                    },
+                    {
+                        id: 'q11',
+                        text: 'اشترك في الرحلة خمسون ____________.',
+                        options: ['طالبًا', 'طلابٍ', 'طالبٌ'],
+                        correctAnswer: 'طالبًا',
+                        explanation: 'المعدود يجب أن يكون مفردًا منصوبًا.'
+                    },
+                    {
+                        id: 'q12',
+                        text: 'تصدّقتُ بعشرين ____________.',
+                        options: ['دينارًا', 'دنانيرَ', 'دينارٍ'],
+                        correctAnswer: 'دينارًا',
+                        explanation: 'المعدود يكون مفردًا منصوبًا ويعرب تمييزًا.'
+                    },
+                    {
+                        id: 'q13',
+                        text: 'في الكتاب أربعون ____________.',
+                        options: ['درسًا', 'دروسًا', 'درسٌ'],
+                        correctAnswer: 'درسًا',
+                        explanation: 'التمييز مفرد منصوب (درسًا).'
+                    }
+                ]
+            },
+            {
+                id: 'section-3',
+                title: 'التدريب الثالث: اكتشاف الخطأ وتصويبه',
+                description: 'حدد ما إذا كانت الجملة صحيحة أم خاطئة نحويًا في كتابة العدد والمعدود.',
+                questions: [
+                    {
+                        id: 'q14',
+                        text: 'في الحقيبةِ خمسون كتابًا.',
+                        options: ['صواب', 'خطأ'],
+                        correctAnswer: 'صواب',
+                        explanation: 'الجملة صحيحة. (خمسون) مبتدأ مؤخر مرفوع بالواو، و(كتابًا) تمييز مفرد منصوب.'
+                    },
+                    {
+                        id: 'q15',
+                        text: 'نجح ثلاثون طالبةً.',
+                        options: ['صواب', 'خطأ'],
+                        correctAnswer: 'صواب',
+                        explanation: 'الجملة صحيحة. ألفاظ العقود لا تتغير صيغتها مع المذكر والمؤنث.'
+                    },
+                    {
+                        id: 'q16',
+                        text: 'اشتريتُ الهاتفَ بثمانون دينارًا.',
+                        options: ['صواب', 'خطأ'],
+                        correctAnswer: 'خطأ',
+                        explanation: 'الجملة خاطئة. الصواب (بثمانين) لأنها اسم مجرور بالباء وعلامة جره الياء.'
+                    },
+                    {
+                        id: 'q17',
+                        text: 'حضر الحفل سبعون مدعوًّا.',
+                        options: ['صواب', 'خطأ'],
+                        correctAnswer: 'صواب',
+                        explanation: 'الجملة صحيحة. العدد فاعل مرفوع والمعدود تمييز مفرد منصوب.'
+                    },
+                    {
+                        id: 'q18',
+                        text: 'كافأ المعلم عشرون تلميذًا.',
+                        options: ['صواب', 'خطأ'],
+                        correctAnswer: 'خطأ',
+                        explanation: 'الجملة خاطئة. الصواب (عشرين) لأنها مفعول به منصوب بالياء.'
+                    },
+                    {
+                        id: 'q19',
+                        text: 'قرأتُ ثلاثين كتابًا.',
+                        options: ['صواب', 'خطأ'],
+                        correctAnswer: 'صواب',
+                        explanation: 'الجملة صحيحة. (ثلاثين) مفعول به منصوب، و(كتابًا) تمييز منصوب.'
+                    }
+                ]
+            }
+        ];
+
+        // --- الأيقونات (SVG) ---
+        const icons = {
+            youtube: `<svg class="w-6 h-6 text-red-600" viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>`,
+            book: `<svg class="w-12 h-12 text-blue-600 mb-4 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg>`,
+            alert: `<svg class="w-6 h-6 text-blue-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>`,
+            play: `<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"></path><path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>`,
+            check: `<svg class="w-8 h-8 text-green-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>`,
+            cross: `<svg class="w-8 h-8 text-red-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>`,
+            chevron: `<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"></path></svg>`,
+            award: `<svg class="w-24 h-24 mx-auto mb-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"></path></svg>`,
+            refresh: `<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path></svg>`,
+            headerBook: `<svg class="w-6 h-6 text-blue-700" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg>`
+        };
+
+        // --- حالة التطبيق ---
+        let appState = 'intro'; // intro, playing, results
+        let currentSectionIndex = 0;
+        let answers = {};
+        let showFeedback = false;
+
+        // --- دوال التحكم ---
+        function startApp() {
+            appState = 'playing';
+            currentSectionIndex = 0;
+            answers = {};
+            showFeedback = false;
+            render();
+            window.scrollTo(0, 0);
+        }
+
+        // جعل الدالة متاحة عالمياً لتعمل مع HTML المصيغ برمجياً
+        window.handleAnswer = function(questionId, optIndex) {
+            if (showFeedback) return;
+            const currentQuestions = activitiesData[currentSectionIndex].questions;
+            const question = currentQuestions.find(q => q.id === questionId);
+            const selectedOption = question.options[optIndex];
+            
+            answers[questionId] = selectedOption;
+            render();
+        };
+
+        window.checkSectionAnswers = function() {
+            const currentQuestions = activitiesData[currentSectionIndex].questions;
+            const allAnswered = currentQuestions.every(q => answers[q.id]);
+            
+            if (!allAnswered) {
+                alert('الرجاء الإجابة على جميع الأسئلة قبل المتابعة.');
+                return;
+            }
+            showFeedback = true;
+            render();
+        };
+
+        window.nextSection = function() {
+            if (currentSectionIndex < activitiesData.length - 1) {
+                currentSectionIndex++;
+                showFeedback = false;
+                render();
+                window.scrollTo(0, 0);
+            } else {
+                appState = 'results';
+                render();
+                window.scrollTo(0, 0);
+            }
+        };
+
+        function calculateScore() {
+            let score = 0;
+            let total = 0;
+            activitiesData.forEach(section => {
+                section.questions.forEach(q => {
+                    total++;
+                    if (answers[q.id] === q.correctAnswer) score++;
+                });
+            });
+            return { score, total };
+        }
+
+        // --- دالة الرسم (Render) ---
+        function render() {
+            const root = document.getElementById('app-root');
+            root.innerHTML = '';
+
+            if (appState === 'intro') {
+                root.innerHTML = `
+                    <div class="min-h-screen flex flex-col items-center justify-center p-4">
+                        <div class="max-w-3xl w-full bg-white rounded-2xl shadow-[0_0_40px_rgba(0,0,0,0.05)] border border-gray-100 overflow-hidden">
+                            <!-- الترويسة ومقدمة المبرمج -->
+                            <div class="bg-blue-50/50 p-4 border-b border-blue-100 flex flex-col sm:flex-row items-center justify-between gap-4">
+                                <div class="font-bold text-gray-700">إعداد / محمود صلاح</div>
+                                <a href="https://www.youtube.com/egysalah" target="_blank" rel="noopener noreferrer" 
+                                   class="flex items-center gap-2 px-4 py-2 bg-white rounded-full border border-gray-200 shadow-sm hover:bg-gray-50 transition-colors text-gray-800 font-bold decoration-none">
+                                    ${icons.youtube}
+                                    العربية السهلة
+                                </a>
+                            </div>
+
+                            <div class="p-8 sm:p-12 text-center">
+                                ${icons.book}
+                                <h1 class="text-3xl sm:text-4xl font-bold mb-4 text-blue-900">تطبيقات تفاعلية في النحو</h1>
+                                <h2 class="text-xl sm:text-2xl text-gray-600 mb-8 pb-8 border-b border-gray-100">درس: العدد والمعدود (ألفاظ العقود)</h2>
+                                
+                                <p class="text-xl text-gray-700 mb-8 leading-relaxed max-w-2xl mx-auto">
+                                    مرحبًا بك أيها الطالب المتميز!<br/>
+                                    هذا التطبيق مخصص لاختبار وتثبيت مهارتك في التعامل مع <strong class="text-blue-700">(ألفاظ العقود)</strong>، وهي ثماني كلمات:<br/>
+                                    <span class="text-2xl font-bold text-blue-800 mt-2 block">(٢٠، ٣٠، ٤٠، ٥٠، ٦٠، ٧٠، ٨٠، ٩٠)</span>
+                                </p>
+                                
+                                <div class="bg-blue-50 border border-blue-100 p-5 rounded-xl flex items-start gap-4 text-lg text-blue-900 max-w-lg mx-auto mb-10 text-right">
+                                    ${icons.alert}
+                                    <p>تذكر: ألفاظ العقود تُعرب إعراب جمع المذكر السالم، ومعدودها مفرد منصوب دائمًا.</p>
+                                </div>
+                                
+                                <button onclick="startApp()" class="inline-flex items-center justify-center gap-3 bg-blue-700 hover:bg-blue-800 text-white font-bold py-4 px-10 rounded-xl text-xl shadow-lg hover:shadow-xl transition-all transform hover:-translate-y-1">
+                                    ${icons.play}
+                                    ابدأ التدريبات الآن
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            } 
+            else if (appState === 'results') {
+                const { score, total } = calculateScore();
+                const percentage = Math.round((score / total) * 100);
+                let message = "";
+                let colorClass = "";
+                
+                if (percentage === 100) {
+                    message = "ممتاز! أنت بطل في النحو.";
+                    colorClass = "text-green-600";
+                } else if (percentage >= 70) {
+                    message = "عمل رائع! لديك فهم جيد للقاعدة.";
+                    colorClass = "text-blue-600";
+                } else {
+                    message = "تحتاج إلى مراجعة القاعدة والمحاولة مرة أخرى.";
+                    colorClass = "text-red-600";
+                }
+
+                root.innerHTML = `
+                    <div class="min-h-screen flex items-center justify-center p-4">
+                        <div class="max-w-md w-full bg-white rounded-2xl shadow-[0_0_40px_rgba(0,0,0,0.05)] border border-gray-100 p-8 sm:p-10 text-center">
+                            <div class="${colorClass}">
+                                ${icons.award}
+                            </div>
+                            <h2 class="text-3xl font-bold mb-4 text-gray-800">النتيجة النهائية</h2>
+                            <p class="text-xl text-gray-600 mb-8">${message}</p>
+                            
+                            <div class="text-6xl font-extrabold ${colorClass} mb-10 flex items-center justify-center gap-2">
+                                <span dir="ltr">${score} / ${total}</span>
+                            </div>
+
+                            <button onclick="startApp()" class="w-full bg-gray-900 hover:bg-gray-800 text-white font-bold py-4 px-6 rounded-xl text-xl flex items-center justify-center gap-3 transition-all shadow-md">
+                                ${icons.refresh}
+                                إعادة التدريبات
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }
+            else if (appState === 'playing') {
+                const currentSection = activitiesData[currentSectionIndex];
+                
+                // توليد الهيدر والمؤشر
+                let progressDots = activitiesData.map((_, idx) => `
+                    <div class="w-12 h-2.5 rounded-full ${idx === currentSectionIndex ? 'bg-blue-700' : idx < currentSectionIndex ? 'bg-blue-200' : 'bg-gray-200'}"></div>
+                `).join('');
+
+                // توليد الأسئلة
+                let questionsHtml = currentSection.questions.map((q, index) => {
+                    const isAnswered = answers[q.id] !== undefined;
+                    const isCorrect = answers[q.id] === q.correctAnswer;
+                    
+                    let optionsHtml = q.options.map((opt, optIndex) => {
+                        const isSelected = answers[q.id] === opt;
+                        let btnClass = "btn-option px-6 py-4 rounded-xl border-2 font-bold text-xl flex-1 min-w-[140px] ";
+                        
+                        if (showFeedback) {
+                            if (opt === q.correctAnswer) {
+                                btnClass += "bg-green-50 border-green-500 text-green-700";
+                            } else if (isSelected) {
+                                btnClass += "bg-red-50 border-red-500 text-red-700";
+                            } else {
+                                btnClass += "border-gray-200 text-gray-400 opacity-50 cursor-not-allowed bg-white";
+                            }
+                        } else {
+                            btnClass += isSelected 
+                                ? "bg-blue-700 border-blue-700 text-white shadow-md" 
+                                : "bg-white border-gray-300 text-gray-700 hover:border-blue-400 hover:bg-blue-50";
+                        }
+
+                        return `<button onclick="window.handleAnswer('${q.id}', ${optIndex})" ${showFeedback ? 'disabled' : ''} class="${btnClass}">${opt}</button>`;
+                    }).join('');
+
+                    let feedbackHtml = '';
+                    if (showFeedback) {
+                        feedbackHtml = `
+                            <div class="mt-5 p-5 rounded-xl border flex items-start gap-4 ${isCorrect ? 'bg-green-50 border-green-200' : 'bg-red-50 border-red-200'}">
+                                ${isCorrect ? icons.check : icons.cross}
+                                <div>
+                                    <p class="font-bold text-xl mb-2 ${isCorrect ? 'text-green-800' : 'text-red-800'}">
+                                        ${isCorrect ? 'إجابة صواب!' : `إجابة خطأ. الصواب هو: (${q.correctAnswer})`}
+                                    </p>
+                                    <p class="text-lg leading-relaxed ${isCorrect ? 'text-green-700' : 'text-red-700'}">
+                                        ${q.explanation}
+                                    </p>
+                                </div>
+                            </div>
+                        `;
+                    }
+
+                    return `
+                        <div class="bg-white p-6 sm:p-8 rounded-2xl border border-gray-200 mb-6 shadow-sm">
+                            <div class="flex items-start gap-4 mb-6">
+                                <div class="bg-blue-100 text-blue-800 w-10 h-10 rounded-full flex items-center justify-center font-bold text-xl shrink-0 mt-0.5">
+                                    ${index + 1}
+                                </div>
+                                <h3 class="text-2xl font-bold text-gray-900 leading-relaxed">${q.text}</h3>
+                            </div>
+                            <div class="flex flex-wrap gap-4 mt-6">
+                                ${optionsHtml}
+                            </div>
+                            ${feedbackHtml}
+                        </div>
+                    `;
+                }).join('');
+
+                let buttonHtml = !showFeedback ? `
+                    <button onclick="window.checkSectionAnswers()" class="bg-blue-700 hover:bg-blue-800 text-white font-bold py-4 px-10 rounded-xl shadow-lg text-xl transition-all">
+                        تحقق من الإجابات
+                    </button>
+                ` : `
+                    <button onclick="window.nextSection()" class="bg-gray-900 hover:bg-gray-800 text-white font-bold py-4 px-10 rounded-xl shadow-lg text-xl transition-all flex items-center gap-3">
+                        <span>${currentSectionIndex < activitiesData.length - 1 ? 'التدريب التالي' : 'عرض النتيجة النهائية'}</span>
+                        ${icons.chevron}
+                    </button>
+                `;
+
+                root.innerHTML = `
+                    <div class="pb-24">
+                        <header class="bg-white border-b border-gray-200 sticky top-0 z-10 shadow-sm">
+                            <div class="max-w-4xl mx-auto px-6 py-5 flex flex-col sm:flex-row items-center justify-between gap-4">
+                                <div class="flex items-center gap-3 text-blue-800 font-bold text-xl">
+                                    ${icons.headerBook}
+                                    <span>ألفاظ العقود</span>
+                                </div>
+                                <div class="flex gap-2">
+                                    ${progressDots}
+                                </div>
+                            </div>
+                        </header>
+
+                        <main class="max-w-4xl mx-auto px-4 mt-10">
+                            <div class="mb-10 text-center sm:text-right">
+                                <h2 class="text-3xl font-extrabold text-gray-900 mb-3">${currentSection.title}</h2>
+                                <p class="text-gray-600 text-xl">${currentSection.description}</p>
+                            </div>
+
+                            <div class="space-y-2">
+                                ${questionsHtml}
+                            </div>
+
+                            <div class="mt-10 flex justify-end">
+                                ${buttonHtml}
+                            </div>
+                        </main>
+                    </div>
+                `;
+            }
+        }
+
+        // --- بدء التشغيل ---
+        render();
+
+    </script>
+</body>
+</html>
